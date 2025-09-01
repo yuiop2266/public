@@ -1,46 +1,98 @@
-# Getting Started with Create React App
+# React 간단한 게시판
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+## 실행 방법
 
-## Available Scripts
+> node.js 설치를 확인합니다. 설치 안돼있는 경우 공식 홈페이지에서 설치해줍니다.
+> yarn이 설치 안돼있는 경우 'npm install -g yarn' 명령어로 yarn을 설치해줍니다.
+> 'yarn' 명령어로 라이브러리 및 환경을 초기화 합니다.
+> 'yarn start' 명령어로 로컬 브라우저에서 실행합니다.([localhost:3000](http://localhost:3000/))
 
-In the project directory, you can run:
+## 참고 사항
 
-### `yarn start`
+- 검색 결과 초기화는 검색 키워드를 제거하면 됩니다.
+- 검색은 검색버튼 클릭으로만 이벤트가 발생합니다.
+- 홈 버튼은 리스트로 돌아가기 위한 버튼으로 리스트 초기화의 기능은 없습니다.
+- 상세 페이지의 댓글은 postId로 매칭해서 보여주고 있고, 5개까지만 노출하고 있습니다.
+- 모든 게시글, 댓글에 대한 생성 및 삭제의 상태값은 따로 저장 없이 새로고침시 리셋됩니다.
+- 해당 페이지는 테스트용 페이지로 추가적인 커스텀 암호화 로직은 구현하지 않았습니다.
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+---
 
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
+## 사용 언어 및 라이브러리
 
-### `yarn test`
+| 기술 스택      | 설명 |
+|----------------|------|
+| **React**      | UI 라이브러리 (CRA 기반) |
+| **TypeScript** | 정적 타입 지원 |
+| **Zustand**    | 상태 관리 라이브러리 (인증, 검색, 게시글 등) |
+| **React Router** | 라우팅 관리 |
+| **Firebase Auth** | 이메일 기반 회원가입 및 로그인 |
+| **Firebase Firestore** | 사용자 정보 저장 |
+| **React Query (@tanstack/react-query)** | 서버 상태 관리 및 캐싱 |
+| **i18next** + **react-i18next** | 다국어 처리 (한국어 / 영어) |
+| **Material UI (MUI)** + **tailwindCSS** | UI 컴포넌트 라이브러리 |
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+---
 
-### `yarn build`
+## 구현 방식
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+### 인증
+- Firebase Authentication을 통한 회원가입 / 로그인 구현
+- Firestore에 사용자 추가 정보(name, role 등) 저장
+- 로그인 상태를 `onAuthStateChanged`로 지속 추적하여 Zustand에 저장
+- 사용자 정보도 Zustand에 저장하여 사용
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+### 게시글
+- https://dummyjson.com/posts 를 활용한 게시글 목록
+- Zustand로 상태 관리
+- 계정 권한에 따른 게시글 작성, 상세 보기, 삭제 기능 구현
+- 게시글 작성/삭제는 클라이언트 캐시에만 반영
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+### 댓글
+- https://dummyjson.com/comments 를 활용한 댓글 목록
+- React Query를 활용해 요청/캐싱
+- 계정 권한에 따른 댓글 작성/삭제 기능 구현
+- 댓글 작성/삭제는 클라이언트 캐시에만 반영
 
-### `yarn eject`
+### 다국어
+- i18next를 활용해 영어/한국어 지원
+- `Switch`로 언어 전환
+- 라우팅/컴포넌트/메시지 모두 다국어 적용
+- 해당 언어파일은 json으로 관리
 
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
+---
 
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+## 컴포넌트 설계 구조
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
+### 역할 기반의 분리 (페이지 vs UI 조각)
+- 페이지 단위와 UI 조각 단위(섹션/요소)로 구분
+- 페이지 컴포넌트는 라우팅 되는 전체 화면 단위, 내부에 다양한 UI 컴포넌트를 조립
+### 단일 책임 원칙(SRP)에 기반한 분리
+- 하나의 컴포넌트가 하나의 책임만 갖도록 구성
+- UI와 비즈니스 로직 구분, 필요 시 커스텀 훅으로 로직 분리
+### 공통으로 사용할 컴포넌트도 사용 용도에 따라 나눠서 만듦
+- 커스텀 컴포넌트와 조각 단위 컴포넌트로 구분하여 구성
+### 재사용성과 확장성 고려
+- 필요에 따라 props로 커스터마이징 가능한 형태로 설계해 확장성과 재사용성을 높임
+### 스타일과 기능을 분리한 레이어드 설계
+- UI 스타일은 주로 MUI 컴포넌트를 커스터마이징하거나 sx/className으로 처리
+- 그 외 자잘한 기본 스타일링은 속도 향상을 위해 tailwindCSS를 사용
 
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
+---
 
-## Learn More
+## 폴더 구조
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
+```bash
+src/
+├── components/          # 컴포넌트 (버튼, 다이얼로그, 테이블 등)
+│   └── ui/              # mui기본 스타일을 커스텀한 컴포넌트
+├── data/                # 더미 데이터들을 사용하기 위한 훅 관련
+├── locales/             # 다국어 언어 json 파일 분류
+├── pages/               # 라우트 페이지들
+│   ├── auth/            # 로그인 / 회원가입
+│   └── list/            # 게시글 리스트, 작성, 상세
+├── router/              # react-router 설정
+├── store/               # 공통 전역 Zustand 상태 관리 (예: useAuthStore)
+├── util/                # Firebase 관련 유틸, 로그인 체크함수, 에러매핑 등
+├── i18n.ts              # i18next 설정 파일
+└── index.tsx

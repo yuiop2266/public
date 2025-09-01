@@ -1,0 +1,119 @@
+{
+    "header" : {
+        "title" : "Hello",
+        "login": "login",
+        "logout": "logout",
+         "home": "home"
+    },
+    "board" : {
+        "total" : "Total",
+        "search": {
+            "boundary": {
+                "label": "Search Range",
+                "all": "Title + Contents",
+                "title": "Title",
+                "body": "Contents"
+            },
+            "label": "Enter search term...",
+            "button": "Search",
+            "notFound": "No posts found."
+        },
+        "write": "Write",
+        "columns": {
+            "id": "ID",
+            "title": "Title",
+            "author": "Author",
+            "contents": "Contents"
+        },
+        "header": {
+            "selectLabel": "Posts per Page",
+            "selectOption": "posts" 
+        }
+    },
+    "write": {
+        "title": "Write a Post",
+        "button": "Submit",
+        "label": {
+            "title": "Title",
+            "contents": "Contents"
+        },
+        "alert": {
+            "error": "Please fill in all fields.",
+            "success": "Yout post has been created successfully."
+        }
+    },
+    "detail": {
+        "label": {
+            "author": "Author"
+        },
+        "button": {
+            "list": "Back to List"
+        }
+        ,"notFound": "Post not Found",
+        "comment": {
+            "label": "Comments List",
+            "empty": "No Comments Yet",
+            "button": "Write",
+            "placeholder": "Enter your comment here"
+        }
+    },
+    "delete": {
+        "alert": {
+            "confirm": "Are you sure you want to delete this post?"
+        },
+        "button": {
+            "confirm": "Delete",
+            "cancel": "Cancel"
+        }
+    },
+    "common": {
+        "content": "Are you sure?",
+        "confirm": "Confirm",
+        "cancel": "Cancel",
+        "notFound": "Page Not Found"
+    },
+    "auth": {
+        "welcome": "Welcome",
+        "description": "Please log in to access the board",
+        "tab": {
+            "login": "login",
+            "register": "register"
+        },
+        "register": {
+            "label": {
+                "name": "name",
+                "email": "email",
+                "password": "password",
+                "role": "role"
+            },
+            "role": {
+                "admin": "admin",
+                "user": "user",
+                "guest": "guest"
+            },
+            "button": "Submit",
+            "error": {
+                "email": "Email already exists.",
+                "invalidEmail": "Invalid email address.",
+                "weakPassword": "Password must be at least 6 characters long.",
+                "default": "Registration failed. Please try again later.",
+                "missingPassword": "Password is required.",
+                "missingName": "Name is required."
+            }
+        },
+        "login": {
+            "label": {
+                "email": "email",
+                "password": "password"
+            },
+            "button": "Submit",
+            "error": {
+                "user": "User not found.",
+                "email": "Email not found.",
+                "password": "Incorrect password.",
+                "all": "Email or password is incorrect.",
+                "default": "Login failed. Please try again later."
+            }
+        }
+    }
+}

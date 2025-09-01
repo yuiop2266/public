@@ -1,0 +1,119 @@
+{
+    "header" : {
+        "title" : "님",
+        "login": "로그인",
+        "logout": "로그아웃",
+         "home": "홈"
+    },
+    "board" : {
+        "total" : "전체",
+        "search": {
+            "boundary": {
+                "label": "검색 범위",
+                "all": "제목 + 본문",
+                "title": "제목",
+                "body": "내용"
+            },
+            "label": "검색어를 입력하세요",
+            "button": "검색",
+            "notFound": "검색된 게시물이 없습니다."
+        },
+        "write": "글쓰기",
+        "columns": {
+            "id": "번호",
+            "title": "제목",
+            "author": "작성자",
+            "contents": "내용"
+        },
+        "header": {
+            "selectLabel": "게시물 개수",
+            "selectOption": "개"
+        }
+    },
+    "write": {
+        "title": "글쓰기",
+        "button": "작성",
+        "label": {
+            "title": "제목",
+            "contents": "내용"
+        },
+        "alert": {
+            "error": "제목과 내용 모두 입력해주세요.",
+            "success": "글이 작성됐습니다."
+        }
+    },
+    "detail": {
+        "label": {
+            "author": "작성자"
+        },
+        "button": {
+            "list": "목록으로"
+        },
+        "notFound": "글을 찾을 수 없습니다.",
+        "comment": {
+            "label": "댓글 목록",
+            "empty": "아직 댓글이 없습니다.",
+            "button": "작성",
+            "placeholder": "댓글을 입력하세요."
+        }
+    },
+    "delete": {
+        "alert": {
+            "confirm": "정말 이 글을 삭제하시겠습니까?"
+        },
+        "button": {
+            "confirm": "삭제",
+            "cancel": "취소"
+        }
+    },
+    "common": {
+        "content": "확인하시겠습니까?",
+        "confirm": "확인",
+        "cancel": "취소",
+        "notFound": "페이지를 찾을 수 없습니다."
+    },
+    "auth": {
+        "welcome": "환영합니다",
+        "description": "로그인 후 게시판을 확인하세요",
+        "tab": {
+            "login": "로그인",
+            "register": "회원가입"
+        },
+        "register": {
+            "label": {
+                "name": "이름",
+                "email": "이메일",
+                "password": "비밀번호",
+                "role": "권한"
+            },
+            "role": {
+                "admin": "관리자",
+                "user": "일반 사용자",
+                "guest": "게스트"
+            },
+            "button": "회원가입",
+            "error": {
+                "email": "이미 사용 중인 이메일입니다.",
+                "invalidEmail": "유효하지 않은 이메일 주소입니다.",
+                "weakPassword": "비밀번호는 6자 이상이어야 합니다.",
+                "default": "회원가입에 실패했습니다. 잠시 후 다시 시도해 주세요.",
+                "missingPassword": "비밀번호를 입력해주세요.",
+                "missingName": "이름을 입력해주세요."
+            }
+        },
+        "login": {
+            "label": {
+                "email": "이메일",
+                "password": "비밀번호"
+            },
+            "button": "로그인",
+            "error": {
+                "user": "사용자를 찾을 수 없습니다.",
+                "email": "이메일이 존재하지 않습니다.",
+                "password": "비밀번호가 일치하지 않습니다.",
+                "all": "로그인 정보가 일치하지 않습니다.",
+                "default": "로그인에 실패했습니다. 잠시 후 다시 시도해 주세요."
+            }
+        }
+    }
+}
